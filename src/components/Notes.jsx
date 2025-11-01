@@ -1,11 +1,23 @@
 import React, { useState } from 'react'
 import Card from './Card'
 
+const colors = [
+  'bg-red-100',
+  'bg-yellow-100',
+  'bg-green-100',
+  'bg-blue-100',
+  'bg-purple-100',
+  'bg-pink-100',
+  'bg-orange-100',
+  'bg-teal-100'
+]
+
 const Notes = () => {
 
     const [title,setTitle] = useState('') ;
     const [detail,setDetail] = useState('') ;
     const [task,setTask] = useState([]) ;
+    const randomColor = colors[Math.floor(Math.random() * colors.length)]
 
     const submitHandler = (e)=>{
         e.preventDefault() ;
@@ -15,6 +27,12 @@ const Notes = () => {
         setTask(copyTaks) ;
 
         console.log(task)
+    }
+
+    const deleteHandler = (index)=>{
+      const copytask = [...task] 
+      copytask.splice(indexedDB,1) 
+      setTask (copytask)
     }
 
   return (
@@ -59,7 +77,26 @@ const Notes = () => {
         <h2 className="text-2xl font-semibold text-gray-800 mb-4">Your Notes</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ">
           {task.map(function(elem , idx){
-            return <Card key = {idx} title ={elem.title} detail = {elem.detail} />
+            return (
+              <div key={idx} className={`${randomColor} shadow-md rounded-xl p-4 w-full max-w-sm mx-auto border hover:shadow-lg transition`}>
+                
+                <div className="flex justify-between items-center mb-2">
+                  <h2 className="text-lg font-semibold text-gray-800">{elem.title} </h2>
+                  <h3 className="text-sm text-gray-600">Time Created</h3>
+                </div>
+
+                
+                <p className="text-gray-700 mb-4">
+                {elem.detail}
+                </p>
+
+                <button onClick={()=>deleteHandler(idx)} className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                  Delete
+                </button>
+
+              </div>
+            )
+            
           })}
         </div>
       </div>
